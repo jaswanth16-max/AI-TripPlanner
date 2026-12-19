@@ -94,5 +94,62 @@ pip install -r requirements.txt
 
 Create a `.env` file in the project root directory.
 
-Add your own
+Add your own API keys:
 
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GOOGLE_MAPS_API_KEY=your_google_maps_api_key
+```
+
+Never upload your `.env` file to GitHub.
+
+### 6. Run database migrations
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+### 7. Create an administrator account
+
+```bash
+python manage.py createsuperuser
+```
+
+### 8. Start the development server
+
+```bash
+python manage.py runserver
+```
+
+Open your browser:
+
+**http://127.0.0.1:8000/**
+
+## 🔑 API Configuration
+
+This project uses:
+
+- **Google Gemini API** – For AI-powered travel itinerary generation.
+- **Google Maps Embed API** – For displaying destination maps.
+
+Enable the required APIs in Google Cloud Console and configure valid API keys in your `.env` file.
+
+## 🚀 Future Enhancements
+
+- Flight and hotel booking integration.
+- Weather forecasts for destinations.
+- Real-time travel recommendations.
+- More accurate trip cost estimation.
+- Downloadable PDF itineraries.
+- Multi-language support.
+
+## 👨‍💻 Developer
+
+**Jaswanth**
+
+GitHub: https://github.com/jaswanth16-max
+
+## 📜 License
+
+This project is created for educational and learning purposes.
