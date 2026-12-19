@@ -1,0 +1,281 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .my-trips-page {
+        min-height: 80vh;
+        padding: 50px 0;
+        background: #f5f7fb;
+    }
+
+    .trips-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 35px;
+    }
+
+    .trips-heading h1 {
+        font-size: 34px;
+        font-weight: 800;
+        color: #172554;
+        margin-bottom: 8px;
+    }
+
+    .trips-heading p {
+        color: #64748b;
+        margin: 0;
+    }
+
+    .create-trip-btn {
+        background: #2563eb;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .create-trip-btn:hover {
+        background: #1d4ed8;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .trip-card {
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        height: 100%;
+        transition: 0.3s;
+    }
+
+    .trip-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+    }
+
+    .trip-banner {
+        height: 150px;
+        background: linear-gradient(135deg, #2563eb, #06b6d4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 55px;
+    }
+
+    .trip-content {
+        padding: 22px;
+    }
+
+    .trip-content h3 {
+        font-size: 22px;
+        font-weight: 750;
+        color: #172554;
+        margin-bottom: 18px;
+    }
+
+    .trip-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #64748b;
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+    .trip-budget {
+        background: #eff6ff;
+        color: #1d4ed8;
+        padding: 10px 12px;
+        border-radius: 9px;
+        font-weight: 700;
+        margin: 18px 0;
+    }
+
+    .trip-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+    .trip-actions a,
+    .trip-actions button {
+        flex: 1;
+        text-align: center;
+        padding: 9px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+    }
+
+    .view-btn {
+        background: #2563eb;
+        color: white;
+    }
+
+    .edit-btn {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .delete-btn {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .empty-state {
+        background: white;
+        padding: 65px 20px;
+        text-align: center;
+        border-radius: 18px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .empty-state .empty-icon {
+        font-size: 65px;
+        margin-bottom: 15px;
+    }
+
+    .empty-state h2 {
+        color: #172554;
+        font-weight: 750;
+        margin-bottom: 10px;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    @media (max-width: 576px) {
+        .my-trips-page {
+            padding: 30px 0;
+        }
+
+        .trips-heading h1 {
+            font-size: 27px;
+        }
+
+        .create-trip-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="my-trips-page">
+    <div class="container">
+
+        <!-- Page Heading -->
+        <div class="trips-heading">
+            <div>
+                <h1>My Trips ✈️</h1>
+                <p>All your travel adventures in one place.</p>
+            </div>
+
+            <a href="{% url 'create_trip' %}" class="create-trip-btn">
+                + Plan New Trip
+            </a>
+        </div>
+
+        <!-- Trip List -->
+        {% if trips %}
+
+        <div class="row g-4">
+
+            {% for trip in trips %}
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="trip-card">
+
+                    <div class="trip-banner">
+                        🌍
+                    </div>
+
+                    <div class="trip-content">
+
+                        <h3>{{ trip.destination }}</h3>
+
+                        <div class="trip-info">
+                            📅
+                            <span>{{ trip.start_date|date:"d M Y" }}</span>
+                        </div>
+
+                        <div class="trip-info">
+                            🕒
+                            <span>{{ trip.days }} Days</span>
+                        </div>
+
+                        <div class="trip-budget">
+                            💰 Budget: ₹{{ trip.budget }}
+                        </div>
+
+                        <div class="trip-actions">
+
+                            <a href="{% url 'trip_detail' trip.pk %}"
+                               class="view-btn">
+                                View
+                            </a>
+
+                            <a href="{% url 'edit_trip' trip.pk %}"
+                               class="edit-btn">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'delete_trip' trip.pk %}"
+                               class="delete-btn">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <!-- Empty State -->
+        <div class="empty-state">
+
+            <div class="empty-icon">🏝️</div>
+
+            <h2>No Trips Yet!</h2>
+
+            <p>
+                Your next adventure is waiting.
+                Start planning your dream vacation today.
+            </p>
+
+            <a href="{% url 'create_trip' %}"
+               class="create-trip-btn">
+                Start Planning ✈️
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

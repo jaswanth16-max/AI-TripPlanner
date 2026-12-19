@@ -1,0 +1,81 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Plan Your Trip | TravelAI{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <span class="section-label">YOUR NEXT ADVENTURE</span>
+
+        <h1 class="section-heading">
+            Let's plan your dream trip.
+        </h1>
+
+        <p class="section-description">
+            Tell us your travel preferences.
+            Our AI will create your personalized itinerary.
+        </p>
+    </div>
+
+    <div class="form-container">
+
+        <div class="text-center mb-4">
+            <div style="font-size:45px;">✈️</div>
+            <h2>
+                {% if editing %}Update Your Trip{% else %}Create Your Trip{% endif %}
+            </h2>
+            <p class="text-muted">
+                Your perfect journey starts here.
+            </p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-4">
+                <label>📍 Where do you want to go?</label>
+                {{ form.destination }}
+                {{ form.destination.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label>💰 Your total budget (₹)</label>
+                {{ form.budget }}
+                {{ form.budget.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label>📅 When are you travelling?</label>
+                {{ form.start_date }}
+                {{ form.start_date.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label>🧳 How many days?</label>
+                {{ form.days }}
+                {{ form.days.errors }}
+            </div>
+
+            <div class="p-3 rounded-3 mb-4"
+                 style="background:#eaf6f5;">
+                <strong>🤖 AI Travel Assistant</strong>
+                <p class="small mb-0 mt-2">
+                    We'll generate tourist attractions, restaurants,
+                    daily activities and estimated expenses.
+                </p>
+            </div>
+
+            <button type="submit" class="btn btn-travel w-100 py-3">
+                ✨ Generate My AI Travel Plan
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

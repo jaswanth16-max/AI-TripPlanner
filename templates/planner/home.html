@@ -1,0 +1,236 @@
+
+{% extends 'base.html' %}
+
+{% block title %}TravelAI | Discover Your Next Adventure{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-badge">
+            ✨ YOUR PERSONAL AI TRAVEL ASSISTANT
+        </div>
+
+        <h1>
+            The world is waiting.<br>
+            <span>Let's explore it.</span>
+        </h1>
+
+        <p>
+            Discover beautiful destinations, create personalized
+            itineraries and travel smarter with AI.
+        </p>
+
+        <div class="hero-buttons">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'create_trip' %}" class="btn btn-travel btn-lg">
+                    Plan My Trip <span>→</span>
+                </a>
+
+                <a href="{% url 'my_trips' %}" class="btn btn-light btn-lg rounded-pill">
+                    My Saved Trips
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'register' %}" class="btn btn-travel btn-lg">
+                    Start Exploring <span>→</span>
+                </a>
+
+                <a href="{% url 'login' %}" class="btn btn-light btn-lg rounded-pill">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <h3>AI</h3>
+                <span>Smart planning</span>
+            </div>
+
+            <div>
+                <h3>24/7</h3>
+                <span>Travel inspiration</span>
+            </div>
+
+            <div>
+                <h3>100%</h3>
+                <span>Your preferences</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- INTRO SECTION -->
+<section class="intro-section section-padding">
+
+    <div class="container text-center">
+
+        <span class="section-label">TRAVEL WITHOUT LIMITS</span>
+
+        <h2 class="section-heading">
+            Your journey starts here.
+        </h2>
+
+        <p class="section-description">
+            From choosing your destination to planning every day,
+            let artificial intelligence make your travel experience easier.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- DESTINATIONS SECTION -->
+<section class="destinations-section pb-5">
+
+    <div class="container">
+
+        <div class="section-header">
+            <div>
+                <span class="section-label">GET INSPIRED</span>
+                <h2 class="section-heading">Popular destinations</h2>
+                <p>Find your next unforgettable destination.</p>
+            </div>
+
+            <a href="{% url 'create_trip' %}" class="explore-link">
+                Explore all destinations →
+            </a>
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <a href="{% url 'create_trip' %}" class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=700" alt="Goa beach">
+
+                    <div class="destination-info">
+                        <span>INDIA</span>
+                        <h3>Goa</h3>
+                        <p>Beaches & sunsets</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <a href="{% url 'create_trip' %}" class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=700" alt="Bali landscape">
+
+                    <div class="destination-info">
+                        <span>INDONESIA</span>
+                        <h3>Bali</h3>
+                        <p>Nature & adventure</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <a href="{% url 'create_trip' %}" class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=700" alt="Santorini Greece">
+
+                    <div class="destination-info">
+                        <span>GREECE</span>
+                        <h3>Santorini</h3>
+                        <p>Island escapes</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <a href="{% url 'create_trip' %}" class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Mountain travel">
+
+                    <div class="destination-info">
+                        <span>INDIA</span>
+                        <h3>Manali</h3>
+                        <p>Mountains & adventure</p>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-section section-padding">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-label">SIMPLE & SMART</span>
+            <h2 class="section-heading">Plan your trip in 3 steps</h2>
+            <p class="section-description">
+                Your dream vacation is just a few clicks away.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-icon">🌍</div>
+                    <span class="step-number">STEP 01</span>
+                    <h4>Choose destination</h4>
+                    <p>Tell us where you want to go and when you want to travel.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-icon">🤖</div>
+                    <span class="step-number">STEP 02</span>
+                    <h4>Let AI plan</h4>
+                    <p>Our AI creates your itinerary based on your budget and preferences.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-icon">🎒</div>
+                    <span class="step-number">STEP 03</span>
+                    <h4>Start exploring</h4>
+                    <p>Save your trip and get ready for an amazing adventure.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+    <div class="container text-center">
+
+        <span>YOUR NEXT ADVENTURE IS CALLING</span>
+
+        <h2>Don't just dream about travelling.<br>Make it happen.</h2>
+
+        <p>Let AI create a journey that matches your style and budget.</p>
+
+        <a href="{% url 'create_trip' %}" class="btn btn-light btn-lg rounded-pill px-5">
+            Create My Travel Plan →
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

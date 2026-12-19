@@ -1,0 +1,424 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Trip Details | AI Travel Planner{% endblock %}
+
+{% block content %}
+
+<style>
+    .trip-details {
+        background: #f5f7fb;
+        padding: 40px 0 60px;
+    }
+
+    .trip-hero {
+        background: linear-gradient(135deg, #123c69, #2563eb, #06b6d4);
+        color: white;
+        padding: 45px 35px;
+        border-radius: 22px;
+        margin-bottom: 30px;
+    }
+
+    .trip-hero h1 {
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .trip-hero p {
+        color: #e0f2fe;
+        font-size: 16px;
+    }
+
+    .trip-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .stat-box {
+        background: rgba(255,255,255,0.15);
+        padding: 15px 20px;
+        border-radius: 12px;
+        min-width: 150px;
+    }
+
+    .stat-box span {
+        display: block;
+        font-size: 13px;
+        color: #dbeafe;
+    }
+
+    .stat-box strong {
+        font-size: 18px;
+    }
+
+    .section-title {
+        color: #172554;
+        font-size: 27px;
+        font-weight: 800;
+        margin: 40px 0 20px;
+    }
+
+    .content-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 17px;
+        padding: 25px;
+        margin-bottom: 22px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    }
+
+    .day-heading {
+        color: #1d4ed8;
+        font-size: 21px;
+        font-weight: 750;
+        margin-bottom: 15px;
+    }
+
+    .place-card {
+        background: #f8fafc;
+        padding: 17px;
+        border-radius: 12px;
+        margin: 12px 0;
+        border-left: 4px solid #2563eb;
+    }
+
+    .place-card h5 {
+        color: #172554;
+        font-weight: 700;
+    }
+
+    .place-card p {
+        color: #64748b;
+        margin-bottom: 5px;
+    }
+
+    .map-card {
+        background: white;
+        padding: 25px;
+        border-radius: 18px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .map-card iframe {
+        width: 100%;
+        height: 430px;
+        border: 0;
+        border-radius: 13px;
+    }
+
+    .budget-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 13px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .total-budget {
+        background: #eff6ff;
+        color: #1d4ed8;
+        padding: 18px;
+        border-radius: 12px;
+        margin-top: 18px;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .tips-list li {
+        padding: 9px 0;
+        color: #475569;
+    }
+
+    .action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .action-buttons a {
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    .edit-trip {
+        background: #f59e0b;
+        color: white;
+    }
+
+    .back-trips {
+        background: #e2e8f0;
+        color: #1e293b;
+    }
+
+    .edit-trip:hover {
+        background: #d97706;
+        color: white;
+    }
+
+    .back-trips:hover {
+        background: #cbd5e1;
+        color: #1e293b;
+    }
+
+    @media(max-width: 600px) {
+        .trip-hero {
+            padding: 30px 20px;
+        }
+
+        .trip-hero h1 {
+            font-size: 27px;
+        }
+
+        .section-title {
+            font-size: 23px;
+        }
+
+        .content-card,
+        .map-card {
+            padding: 17px;
+        }
+
+        .map-card iframe {
+            height: 320px;
+        }
+
+        .stat-box {
+            flex: 1 1 100%;
+        }
+    }
+</style>
+
+<div class="trip-details">
+<div class="container">
+
+    <!-- TRIP HEADER -->
+    <div class="trip-hero">
+
+        <h1>
+            ✈️ {{ trip.itinerary.title|default:trip.destination }}
+        </h1>
+
+        <p>
+            {{ trip.itinerary.summary }}
+        </p>
+
+        <div class="trip-stats">
+
+            <div class="stat-box">
+                <span>📍 Destination</span>
+                <strong>{{ trip.destination }}</strong>
+            </div>
+
+            <div class="stat-box">
+                <span>💰 Your Budget</span>
+                <strong>₹{{ trip.budget }}</strong>
+            </div>
+
+            <div class="stat-box">
+                <span>📅 Starting Date</span>
+                <strong>{{ trip.start_date }}</strong>
+            </div>
+
+            <div class="stat-box">
+                <span>🧳 Duration</span>
+                <strong>{{ trip.days }} Days</strong>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- GOOGLE MAPS -->
+    <h2 class="section-title">🗺️ Explore Your Destination</h2>
+
+    <div class="map-card">
+
+        {% if google_maps_api_key %}
+
+            <iframe
+                src="https://www.google.com/maps/embed/v1/place?key={{ google_maps_api_key }}&q={{ trip.destination|urlencode }}"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
+        {% else %}
+
+            <p class="text-danger">
+                Google Maps API key is missing.
+                Please check your .env configuration.
+            </p>
+
+        {% endif %}
+
+        <p class="mt-3 text-muted">
+            Explore {{ trip.destination }} using Google Maps.
+        </p>
+
+    </div>
+
+    <!-- DAILY ITINERARY -->
+    <h2 class="section-title">📅 Your Day-by-Day Itinerary</h2>
+
+    {% for day in trip.itinerary.days %}
+
+    <div class="content-card">
+
+        <h3 class="day-heading">
+            Day {{ day.day }} - {{ day.title }}
+        </h3>
+
+        <p class="text-muted">
+            📅 {{ day.date }}
+        </p>
+
+        <hr>
+
+        <!-- PLACES -->
+        <h4>📍 Places to Visit</h4>
+
+        {% for place in day.places %}
+
+        <div class="place-card">
+
+            <h5>{{ place.name }}</h5>
+
+            <p>{{ place.description }}</p>
+
+            <p>
+                💰 Estimated Cost:
+                ₹{{ place.estimated_cost }}
+            </p>
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query={{ place.name|urlencode }}+{{ trip.destination|urlencode }}"
+                target="_blank"
+                rel="noopener noreferrer">
+                View Location on Google Maps ↗
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-muted">No places added for this day.</p>
+
+        {% endfor %}
+
+        <hr>
+
+        <!-- RESTAURANTS -->
+        <h4>🍽️ Restaurants</h4>
+
+        {% for restaurant in day.restaurants %}
+
+        <div class="place-card">
+
+            <h5>{{ restaurant.name }}</h5>
+
+            <p>{{ restaurant.description }}</p>
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query={{ restaurant.name|urlencode }}+{{ trip.destination|urlencode }}"
+                target="_blank"
+                rel="noopener noreferrer">
+                Find Restaurant on Google Maps ↗
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-muted">No restaurants added for this day.</p>
+
+        {% endfor %}
+
+        <hr>
+
+        <!-- ACTIVITIES -->
+        <h4>🎯 Activities</h4>
+
+        <ul>
+            {% for activity in day.activities %}
+                <li>{{ activity }}</li>
+            {% empty %}
+                <li>No activities added.</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% empty %}
+
+    <div class="content-card">
+        <p>No itinerary available yet.</p>
+    </div>
+
+    {% endfor %}
+
+    <!-- BUDGET -->
+    <h2 class="section-title">💰 Budget Breakdown</h2>
+
+    <div class="content-card">
+
+        {% for category, amount in trip.itinerary.budget_breakdown.items %}
+
+        <div class="budget-item">
+            <strong>{{ category|title }}</strong>
+            <span>₹{{ amount }}</span>
+        </div>
+
+        {% empty %}
+
+        <p>Budget breakdown is not available.</p>
+
+        {% endfor %}
+
+        <div class="total-budget">
+            Estimated Total:
+            ₹{{ trip.itinerary.estimated_cost }}
+        </div>
+
+    </div>
+
+    <!-- TRAVEL TIPS -->
+    <h2 class="section-title">💡 Travel Tips</h2>
+
+    <div class="content-card">
+
+        <ul class="tips-list">
+
+            {% for tip in trip.itinerary.travel_tips %}
+                <li>✅ {{ tip }}</li>
+            {% empty %}
+                <li>No travel tips available.</li>
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-buttons">
+
+        <a href="{% url 'edit_trip' trip.pk %}"
+           class="edit-trip">
+            ✏️ Edit Trip
+        </a>
+
+        <a href="{% url 'my_trips' %}"
+           class="back-trips">
+            ← Back to My Trips
+        </a>
+
+    </div>
+
+</div>
+</div>
+
+{% endblock %}
